@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10131d" />
+    <meta name="description" content="Orbit — your people, your perspective." />
+    <title>Orbit — A space for every perspective</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status"></div>
+    <section id="authView" class="auth-shell hidden">
+      <div class="auth-visual">
+        <a class="brand brand-light" href="#"
+          ><img src="images/logo.png" alt="Orbit Logo" width="150"
+        /></a>
+        <div class="auth-pitch">
+          <span class="eyebrow">A NEW KIND OF SOCIAL</span>
+          <h1>Your world.<br /><em>Your orbit.</em></h1>
+          <p>
+            Find your people, share what matters, and stay close to the
+            conversations moving you.
+          </p>
+          <div class="orbit-art">
+            <span></span><span></span><span></span><b>o</b>
+          </div>
+        </div>
+        <div class="auth-foot">A little more human. A lot more connected.</div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-mobile-brand brand">
+          <img src="images/logo.png" alt="Orbit Logo" width="140" />
+        </div>
+        <div class="auth-card">
+          <div class="auth-heading">
+            <span class="eyebrow">WELCOME TO ORBIT</span>
+            <h2 id="authTitle">Good to see you.</h2>
+            <p id="authSubtitle">Sign in and pick up where you left off.</p>
+          </div>
+          <form id="loginForm" class="auth-form">
+            <label
+              >Email or username<input
+                name="identifier"
+                autocomplete="username"
+                placeholder="you@example.com"
+                required /></label
+            ><label
+              >Password<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required /></label
+            ><button
+              class="text-button forgot-link"
+              type="button"
+              data-auth="forgot"
+            >
+              Forgot password?</button
+            ><button class="primary-btn wide" type="submit">
+              Sign in <span>→</span>
+            </button>
+          </form>
+          <form id="registerForm" class="auth-form hidden">
+            <label
+              >Full name<input
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+                required /></label
+            ><label
+              >Username<input
+                name="username"
+                autocomplete="username"
+                placeholder="yourname"
+                minlength="3"
+                required /></label
+            ><label
+              >Email address<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required /></label
+            ><label
+              >Password<input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="At least 8 characters"
+                required /></label
+            ><button class="primary-btn wide" type="submit">
+              Create account <span>→</span>
+            </button>
+          </form>
+          <form id="verifyForm" class="auth-form hidden">
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com" /></label
+            ><label
+              >6-digit verification code<input
+                name="code"
+                inputmode="numeric"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                required
+                placeholder="000000" /></label
+            ><button class="primary-btn wide" type="submit">
+              Verify and continue <span>→</span></button
+            ><button class="text-button" type="button" id="resendCode">
+              Resend code
+            </button>
+          </form>
+          <form id="forgotForm" class="auth-form hidden">
+            <label
+              >Email address<input
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com" /></label
+            ><button class="primary-btn wide" type="submit">
+              Send reset code <span>→</span>
+            </button>
+          </form>
+          <form id="resetForm" class="auth-form hidden">
+            <label
+              >Email address<input name="email" type="email" required /></label
+            ><label
+              >6-digit reset code<input
+                name="code"
+                inputmode="numeric"
+                maxlength="6"
+                required /></label
+            ><label
+              >New password<input
+                name="newPassword"
+                type="password"
+                minlength="8"
+                required /></label
+            ><button class="primary-btn wide" type="submit">
+              Update password <span>→</span>
+            </button>
+          </form>
+          <p class="auth-switch" id="authSwitch">
+            New around here?
+            <button class="text-button" data-auth="register">
+              Create an account
+            </button>
+          </p>
+          <p class="auth-legal">
+            By continuing, you agree to keep Orbit thoughtful and respectful.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div id="appView" class="app hidden">
+      <aside class="sidebar">
+        <a class="brand" href="#home"
+          ><img src="images/logo.png" alt="Orbit Logo" width="140"
+        /></a>
+        <div class="side-label">MENU</div>
+        <nav class="main-nav">
+          <button class="nav-link active" data-page="home">
+            <span class="nav-icon">⌂</span> Home</button
+          ><button class="nav-link" data-page="explore">
+            <span class="nav-icon">⌕</span> Explore</button
+          ><button class="nav-link" data-page="notifications">
+            <span class="nav-icon">♧</span> Notifications
+            <i id="notificationBadge" class="nav-badge hidden">0</i></button
+          ><button class="nav-link" data-page="profile">
+            <span class="nav-icon">◎</span> My profile
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-spark">✳</span
+            ><strong>Make space for good things.</strong>
+            <p>Your next great conversation starts with a hello.</p>
+          </div>
+          <button class="user-mini" id="sidebarMe">
+            <span class="avatar" id="sideAvatar">O</span
+            ><span
+              ><b id="sideName">Your profile</b
+              ><small id="sideHandle">@you</small></span
+            ><span class="more">···</span></button
+          ><button class="logout-btn" id="logoutBtn">
+            ↗ <span>Log out</span>
+          </button>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow" id="pageEyebrow">YOUR DAILY SPACE</span>
+            <h1 id="pageTitle">Home</h1>
+          </div>
+          <div class="top-actions">
+            <label class="top-search"
+              ><span>⌕</span
+              ><input
+                id="globalSearch"
+                placeholder="Search people..."
+                aria-label="Search people" /></label
+            ><button
+              class="icon-btn mobile-search"
+              data-page="explore"
+              aria-label="Explore"
+            >
+              ⌕</button
+            ><button class="top-avatar avatar" id="topAvatar">O</button>
+          </div>
+        </header>
+        <section id="homePage" class="page">
+          <div class="feed-layout">
+            <div class="feed-column">
+              <div class="welcome-banner">
+                <div>
+                  <span class="eyebrow">A FRESH PERSPECTIVE</span>
+                  <h2>What's on your mind<span>?</span></h2>
+                  <p>Good thoughts are even better when shared.</p>
+                </div>
+                <div class="banner-orbit">✳</div>
+              </div>
+              <div class="composer card">
+                <div class="composer-top">
+                  <button
+                    type="button"
+                    class="avatar-profile-link"
+                    data-open-own-profile
+                    aria-label="Open your profile"
+                  >
+                    <span class="avatar" id="composerAvatar">O</span></button
+                  ><button id="openComposer" class="composer-placeholder">
+                    Share a thought with your orbit...
+                  </button>
+                </div>
+                <div class="composer-bottom">
+                  <label class="composer-media"
+                    >▧ <span>Photo / video</span
+                    ><input
+                      id="quickMedia"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                      multiple
+                      hidden /></label
+                  ><button class="primary-btn small" id="quickPost">
+                    Post <span>→</span>
+                  </button>
+                </div>
+                <div id="quickPreview" class="media-preview"></div>
+              </div>
+              <div class="feed-tabs">
+                <button class="feed-tab active" data-feed="latest">
+                  For you</button
+                ><button class="feed-tab" data-feed="following">
+                  Following</button
+                ><span class="feed-live"><i></i> LIVE CONVERSATIONS</span>
+              </div>
+              <div id="feedList" class="post-list">
+                <div class="loading-card">
+                  Finding your orbit<span class="loader"></span>
+                </div>
+              </div>
+              <button id="loadMore" class="load-more hidden">
+                Load more posts
+              </button>
+            </div>
+            <aside class="right-rail">
+              <div class="rail-card">
+                <div class="rail-heading">
+                  <h3>People to know</h3>
+                  <button class="text-button" data-page="explore">
+                    Explore
+                  </button>
+                </div>
+                <div id="suggestedPeople" class="suggested-list">
+                  <p class="muted">Discover interesting people in Explore.</p>
+                </div>
+              </div>
+              <div class="rail-quote">
+                <span>“</span>
+                <p>
+                  Connection is not about having more people. It's about finding
+                  your people.
+                </p>
+                <small>THE ORBIT NOTE</small>
+              </div>
+              <div class="rail-footer">
+                About · Community · Guidelines<br />© 2026 Orbit Social
+              </div>
+            </aside>
+          </div>
+        </section>
+        <section id="explorePage" class="page hidden">
+          <div class="explore-intro">
+            <span class="eyebrow">FIND YOUR PEOPLE</span>
+            <h2>There’s a whole world<br />outside your feed.</h2>
+            <p>Search by name or username to find your next connection.</p>
+          </div>
+          <div class="search-panel card">
+            <span>⌕</span
+            ><input
+              id="peopleSearch"
+              placeholder="Try a name or @username..."
+            /><kbd>ENTER</kbd>
+          </div>
+          <div id="searchResults" class="people-grid">
+            <div class="empty-state">Start with a name or username.</div>
+          </div>
+        </section>
+        <section id="notificationsPage" class="page hidden">
+          <div class="section-toolbar">
+            <p class="muted">The moments people brought you into.</p>
+            <button id="markAllRead" class="secondary-btn">
+              Mark all as read
+            </button>
+          </div>
+          <div id="notificationList" class="notification-list">
+            <div class="empty-state">No notifications yet.</div>
+          </div>
+        </section>
+        <section id="profilePage" class="page hidden">
+          <div id="profileContent"></div>
+        </section>
+      </main>
+      <nav class="mobile-nav">
+        <button class="active" data-page="home"><span>⌂</span>Home</button
+        ><button data-page="explore"><span>⌕</span>Explore</button
+        ><button data-page="notifications"><span>♧</span>Alerts</button
+        ><button data-page="profile"><span>◎</span>Profile</button>
+      </nav>
+    </div>
+
+    <div id="composerModal" class="modal hidden">
+      <div class="modal-backdrop" data-close="composerModal"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">CREATE SOMETHING</span>
+            <h2>Share with your orbit</h2>
+          </div>
+          <button class="close-btn" data-close="composerModal">×</button>
+        </div>
+        <form id="postForm">
+          <textarea
+            name="postBody"
+            maxlength="2000"
+            placeholder="What would you like to put into the world?"
+            rows="5"
+          ></textarea>
+          <div id="modalPreview" class="media-preview"></div>
+          <div class="modal-foot">
+            <label class="composer-media"
+              >▧ Add media<input
+                id="postMedia"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                multiple
+                hidden /></label
+            ><span id="charCount">0 / 2000</span
+            ><button class="primary-btn" type="submit">
+              Publish post <span>→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="profileModal" class="modal hidden">
+      <div class="modal-backdrop" data-close="profileModal"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Edit your profile</h2>
+          <button class="close-btn" data-close="profileModal">×</button>
+        </div>
+        <form id="editProfileForm">
+          <label>Full name<input name="name" required maxlength="120" /></label
+          ><label
+            >Username<input
+              name="username"
+              required
+              minlength="3"
+              maxlength="30" /></label
+          ><label
+            >Bio<textarea name="bio" maxlength="160" rows="3"></textarea></label
+          ><button class="primary-btn wide" type="submit">Save changes</button>
+
+          <div class="profile-photo-control">
+            <label for="profilePhotoInput">Profile picture</label>
+            <input
+              id="profilePhotoInput"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            <small>JPG, PNG or WebP. Maximum 5 MB.</small>
+            <button class="secondary-btn" type="button" id="uploadProfilePhoto">
+              Upload photo
+            </button>
+          </div>
+        </form>
+        <hr class="modal-divider" />
+        <form id="changePasswordForm" class="auth-form">
+          <h3 class="modal-subheading">Change password</h3>
+          <label
+            >Current password<input
+              name="oldPassword"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="8"
+              placeholder="Current password"
+          /></label>
+          <label
+            >New password<input
+              name="newPassword"
+              type="password"
+              autocomplete="new-password"
+              required
+              minlength="8"
+              placeholder="At least 8 characters"
+          /></label>
+          <button class="secondary-btn wide" type="submit">
+            Update password
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="editPostModal" class="modal hidden">
+      <div class="modal-backdrop" data-close="editPostModal"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">UPDATE</span>
+            <h2>Edit your post</h2>
+          </div>
+          <button class="close-btn" data-close="editPostModal">×</button>
+        </div>
+        <form id="editPostForm">
+          <textarea
+            name="postBody"
+            maxlength="2000"
+            placeholder="Update your thought..."
+            rows="5"
+            required
+          ></textarea>
+          <div class="modal-foot">
+            <span id="editCharCount">0 / 2000</span>
+            <button class="primary-btn" type="submit">
+              Save changes <span>→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="commentsModal" class="modal hidden">
+      <div class="modal-backdrop" data-close="commentsModal"></div>
+      <div class="modal-card comments-card">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">THE CONVERSATION</span>
+            <h2>Comments</h2>
+          </div>
+          <button class="close-btn" data-close="commentsModal">×</button>
+        </div>
+        <div id="commentsList" class="comments-list"></div>
+        <form id="commentForm" class="comment-form">
+          <input
+            name="text"
+            placeholder="Add something thoughtful..."
+            required
+            maxlength="1000"
+          /><button class="primary-btn" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
