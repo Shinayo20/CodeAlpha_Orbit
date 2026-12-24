@@ -1,7 +1,7 @@
 /* Orbit API client — vanilla JavaScript, no dependencies. */
 const API = (() => {
   const BASE = (
-    window.ORBIT_API_URL || "https://codealphaorbit-frontend.vercel.app"
+    window.ORBIT_API_URL || "https://codealpha-orbit.onrender.com"
   ).replace(/\/$/, "");
 
   let token = null;
