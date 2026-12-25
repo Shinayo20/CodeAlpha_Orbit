@@ -1,19 +1,76 @@
 const codeEmail = (code, minutes) =>
-  `<div style="background:#f4f4f5;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
-        <table align="center" width="100%" style="max-width:480px; background: #ffffff; border-radius: 12px; padding: 32px;">
-            <tr><td style="font-size:20px;font-weight:bold;color:#111">SwiftSales</td></tr>
-            <tr><td style="padding-top:24px;font-size:16px;color:#333;">
-                Welcome! Use this code to activate your account
-            </td></tr>
-            <tr><td align="center" style="padding:24px 0;">
-                <span style="display:inline-block;font-size:32px;font-weight:bold;letter-spacing:8px;color:#111;background:#f4f4f5;padding:14px 20px;border-radius:8px">
-                    ${code}
-                </span>
-            </td></tr>
-            <tr><td style="font-size:14px;color:#666;">
-                This code expires in ${minutes} minutes. If you did not create an account, you can ignore this email.
-            </td></tr>
-        </table>
+  `<div style="background-color:#f3f4f8;padding:40px 16px;font-family:Arial,Helvetica,sans-serif;">
+
+    <table align="center" width="100%" cellpadding="0" cellspacing="0"
+        style="max-width:480px;background-color:#ffffff;border-radius:16px;overflow:hidden;">
+
+        <tr>
+            <td align="center" style="padding:32px 24px 20px;">
+                <div style="font-size:28px;font-weight:800;letter-spacing:-1px;color:#5b5ce2;">
+                    Orbit<span style="color:#171923;">.</span>
+                </div>
+                <p style="font-size:13px;color:#888;margin:8px 0 0;">
+                    Stay connected. Stay in orbit.
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="padding:12px 32px 8px;text-align:center;">
+                <h2 style="font-size:23px;color:#171923;margin:0 0 12px;">
+                    Verify your email address
+                </h2>
+
+                <p style="font-size:15px;line-height:1.7;color:#666;margin:0;">
+                    Welcome to Orbit! We're excited to have you join our community.
+                    Enter the verification code below to activate your account.
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td align="center" style="padding:28px 24px;">
+                <div style="background-color:#f1f0ff;border:1px solid #e3e0ff;border-radius:12px;padding:20px 16px;">
+
+                    <p style="font-size:12px;font-weight:bold;letter-spacing:2px;color:#777;margin:0 0 12px;">
+                        YOUR ACTIVATION CODE
+                    </p>
+
+                    <div style="font-size:34px;font-weight:800;letter-spacing:9px;color:#5655d9;">
+                        ${code}
+                    </div>
+
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="padding:0 32px 28px;text-align:center;">
+                <p style="font-size:14px;line-height:1.7;color:#666;margin:0;">
+                    This code expires in
+                    <strong style="color:#171923;">${minutes} minutes.</strong>
+                    Please don't share this code with anyone.
+                </p>
+
+                <p style="font-size:13px;color:#999;line-height:1.6;margin:18px 0 0;">
+                    If you didn't create an Orbit account, you can safely ignore this email.
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="background-color:#f8f8fc;padding:22px 24px;text-align:center;border-top:1px solid #eeeeF4;">
+                <p style="font-size:12px;color:#888;margin:0;">
+                    © ${new Date().getFullYear()} Orbit. All rights reserved.
+                </p>
+                <p style="font-size:12px;color:#aaa;margin:8px 0 0;">
+                    Connecting people, one orbit at a time.
+                </p>
+            </td>
+        </tr>
+
+    </table>
+
 </div>`;
 
 module.exports = { codeEmail };
