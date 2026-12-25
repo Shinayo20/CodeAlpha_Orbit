@@ -1,7 +1,10 @@
 /* Orbit API client — vanilla JavaScript, no dependencies. */
 const API = (() => {
+  // Local development talks to your local API, everything else to Render.
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
   const BASE = (
-    window.ORBIT_API_URL || "https://codealpha-orbit.onrender.com"
+    window.ORBIT_API_URL ||
+    (isLocal ? "http://localhost:3500" : "https://codealpha-orbit.onrender.com")
   ).replace(/\/$/, "");
 
   let token = null;
@@ -37,15 +40,19 @@ const API = (() => {
       });
     } catch {
       throw new Error(
-        "Cannot reach the server. Check that your API is running and the URL is correct.",
+        "Cannot reach the server. Check your internet connection and try again.",
       );
     }
     if (response.status === 401 && retry && !PUBLIC_AUTH_PATHS.has(path)) {
       try {
         await refresh();
         return request(path, options, false);
-      } catch {
-        setToken(null);
+      } catch (error) {
+        // Only a rejected refresh cookie means the session is over.
+        if (error.status === 401) {
+          setToken(null);
+          window.dispatchEvent(new Event("orbit:session-expired"));
+        }
       }
     }
     const data = await response.json().catch(() => ({}));

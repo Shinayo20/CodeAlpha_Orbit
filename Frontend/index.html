@@ -20,8 +20,10 @@
     <section id="authView" class="auth-shell hidden">
       <div class="auth-visual">
         <a class="brand brand-light" href="#"
-          ><img src="images/logo.png" alt="Orbit Logo" width="150"
-        /></a>
+          ><img src="images/logo-icon.png" alt="" width="38" height="38" /><span
+            >orbit</span
+          ></a
+        >
         <div class="auth-pitch">
           <span class="eyebrow">A NEW KIND OF SOCIAL</span>
           <h1>Your world.<br /><em>Your orbit.</em></h1>
@@ -36,8 +38,15 @@
         <div class="auth-foot">A little more human. A lot more connected.</div>
       </div>
       <div class="auth-panel">
-        <div class="auth-mobile-brand brand">
-          <img src="images/logo.png" alt="Orbit Logo" width="140" />
+        <div class="auth-mobile-brand">
+          <a class="brand" href="#"
+            ><img
+              src="images/logo-icon.png"
+              alt=""
+              width="38"
+              height="38"
+            /><span>orbit</span></a
+          >
         </div>
         <div class="auth-card">
           <div class="auth-heading">
@@ -169,35 +178,90 @@
     <div id="appView" class="app hidden">
       <aside class="sidebar">
         <a class="brand" href="#home"
-          ><img src="images/logo.png" alt="Orbit Logo" width="140"
-        /></a>
+          ><img src="images/logo-icon.png" alt="" width="38" height="38" /><span
+            >orbit</span
+          ></a
+        >
         <div class="side-label">MENU</div>
         <nav class="main-nav">
-          <button class="nav-link active" data-page="home">
-            <span class="nav-icon">⌂</span> Home</button
-          ><button class="nav-link" data-page="explore">
-            <span class="nav-icon">⌕</span> Explore</button
-          ><button class="nav-link" data-page="notifications">
-            <span class="nav-icon">♧</span> Notifications
-            <i id="notificationBadge" class="nav-badge hidden">0</i></button
-          ><button class="nav-link" data-page="profile">
-            <span class="nav-icon">◎</span> My profile
+          <button type="button" class="nav-link" data-page="home" title="Home">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11.5 12 4l9 7.5" />
+              <path d="M5 10v10h5v-6h4v6h5V10" /></svg
+            ><span>Home</span>
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-page="explore"
+            title="Explore"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" /></svg
+            ><span>Explore</span>
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-page="notifications"
+            title="Notifications"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8" />
+              <path d="M10 21h4" /></svg
+            ><span>Notifications</span><i class="nav-badge hidden">0</i>
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-page="profile"
+            title="My profile"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1-5 4-7 8-7s7 2 8 7" /></svg
+            ><span>My profile</span>
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-page="settings"
+            title="Settings"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" /></svg
+            ><span>Settings</span>
           </button>
         </nav>
         <div class="sidebar-bottom">
           <div class="sidebar-note">
-            <span class="note-spark">✳</span
-            ><strong>Make space for good things.</strong>
+            <strong>Make space for good things.</strong>
             <p>Your next great conversation starts with a hello.</p>
           </div>
-          <button class="user-mini" id="sidebarMe">
-            <span class="avatar" id="sideAvatar">O</span
-            ><span
-              ><b id="sideName">Your profile</b
-              ><small id="sideHandle">@you</small></span
-            ><span class="more">···</span></button
-          ><button class="logout-btn" id="logoutBtn">
-            ↗ <span>Log out</span>
+          <button
+            type="button"
+            class="user-mini"
+            data-page="profile"
+            title="My profile"
+          >
+            <span data-me-avatar></span>
+            <span class="user-mini-text"
+              ><b id="sideName"></b><small id="sideHandle"></small
+            ></span>
+          </button>
+          <button
+            type="button"
+            class="logout-btn"
+            data-action="logout"
+            title="Log out"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4H5v16h9" />
+              <path d="M10 12h10m-4-4 4 4-4 4" /></svg
+            ><span>Log out</span>
           </button>
         </div>
       </aside>
@@ -209,18 +273,22 @@
           </div>
           <div class="top-actions">
             <label class="top-search"
-              ><span>⌕</span
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" /></svg
               ><input
                 id="globalSearch"
                 placeholder="Search people..."
-                aria-label="Search people" /></label
-            ><button
-              class="icon-btn mobile-search"
-              data-page="explore"
-              aria-label="Explore"
+                aria-label="Search people"
+            /></label>
+            <button
+              type="button"
+              class="top-avatar"
+              data-page="profile"
+              aria-label="Open my profile"
             >
-              ⌕</button
-            ><button class="top-avatar avatar" id="topAvatar">O</button>
+              <span data-me-avatar></span>
+            </button>
           </div>
         </header>
         <section id="homePage" class="page">
@@ -238,29 +306,36 @@
                 <div class="composer-top">
                   <button
                     type="button"
-                    class="avatar-profile-link"
-                    data-open-own-profile
-                    aria-label="Open your profile"
+                    class="avatar-btn"
+                    data-page="profile"
+                    aria-label="Open my profile"
                   >
-                    <span class="avatar" id="composerAvatar">O</span></button
-                  ><button id="openComposer" class="composer-placeholder">
+                    <span data-me-avatar></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="composer-placeholder"
+                    data-action="compose"
+                  >
                     Share a thought with your orbit...
                   </button>
                 </div>
                 <div class="composer-bottom">
-                  <label class="composer-media"
-                    >▧ <span>Photo / video</span
-                    ><input
-                      id="quickMedia"
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
-                      multiple
-                      hidden /></label
-                  ><button class="primary-btn small" id="quickPost">
-                    Post <span>→</span>
+                  <button
+                    type="button"
+                    class="text-button"
+                    data-action="pick-media"
+                  >
+                    Photo / video
+                  </button>
+                  <button
+                    type="button"
+                    class="primary-btn small"
+                    data-action="compose"
+                  >
+                    Post
                   </button>
                 </div>
-                <div id="quickPreview" class="media-preview"></div>
               </div>
               <div class="feed-tabs">
                 <button class="feed-tab active" data-feed="latest">
@@ -269,12 +344,13 @@
                   Following</button
                 ><span class="feed-live"><i></i> LIVE CONVERSATIONS</span>
               </div>
-              <div id="feedList" class="post-list">
-                <div class="loading-card">
-                  Finding your orbit<span class="loader"></span>
-                </div>
-              </div>
-              <button id="loadMore" class="load-more hidden">
+              <div id="feedList" class="post-list"></div>
+              <button
+                type="button"
+                id="loadMore"
+                class="load-more hidden"
+                data-action="more-feed"
+              >
                 Load more posts
               </button>
             </div>
@@ -324,23 +400,172 @@
         <section id="notificationsPage" class="page hidden">
           <div class="section-toolbar">
             <p class="muted">The moments people brought you into.</p>
-            <button id="markAllRead" class="secondary-btn">
-              Mark all as read
-            </button>
+            <div class="button-row">
+              <button
+                type="button"
+                class="secondary-btn"
+                data-action="read-all"
+              >
+                Mark all read
+              </button>
+              <button
+                type="button"
+                class="secondary-btn danger-outline"
+                data-action="clear-notifications"
+              >
+                Clear all
+              </button>
+            </div>
           </div>
-          <div id="notificationList" class="notification-list">
-            <div class="empty-state">No notifications yet.</div>
-          </div>
+          <div id="notificationList" class="notification-list"></div>
+          <button
+            type="button"
+            id="moreNotifications"
+            class="load-more hidden"
+            data-action="more-notifications"
+          >
+            Load more
+          </button>
         </section>
         <section id="profilePage" class="page hidden">
           <div id="profileContent"></div>
         </section>
+        <section id="settingsPage" class="page hidden">
+          <div class="settings-column">
+            <div class="card settings-card">
+              <h2>Profile picture</h2>
+              <p class="muted">JPG, PNG or WebP, up to 5 MB.</p>
+              <div class="photo-row">
+                <span data-me-avatar></span>
+                <label class="secondary-btn"
+                  >Choose photo<input
+                    id="avatarInput"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                /></label>
+              </div>
+            </div>
+            <form id="editProfileForm" class="card settings-card form">
+              <h2>Edit profile</h2>
+              <label
+                >Full name<input
+                  name="name"
+                  required
+                  minlength="2"
+                  maxlength="120"
+              /></label>
+              <label
+                >Username<input
+                  name="username"
+                  required
+                  minlength="3"
+                  maxlength="30"
+                  pattern="[A-Za-z0-9_]+"
+                  title="Letters, numbers and underscore only"
+              /></label>
+              <label
+                >Bio<textarea name="bio" maxlength="160" rows="3"></textarea>
+              </label>
+              <button class="primary-btn" type="submit">Save changes</button>
+            </form>
+            <form id="changePasswordForm" class="card settings-card form">
+              <h2>Change password</h2>
+              <p class="muted">Your other devices will be signed out.</p>
+              <label
+                >Current password<input
+                  name="oldPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+              /></label>
+              <label
+                >New password<input
+                  name="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  maxlength="72"
+                  required
+              /></label>
+              <label
+                >Confirm new password<input
+                  name="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  maxlength="72"
+                  required
+              /></label>
+              <button class="primary-btn" type="submit">Update password</button>
+            </form>
+            <div class="card settings-card">
+              <h2>Sessions</h2>
+              <p class="muted">
+                Sign out here, or everywhere you are logged in.
+              </p>
+              <div class="button-row">
+                <button
+                  type="button"
+                  class="secondary-btn"
+                  data-action="logout"
+                >
+                  Log out
+                </button>
+                <button
+                  type="button"
+                  class="secondary-btn danger-outline"
+                  data-action="logout-all"
+                >
+                  Log out of all devices
+                </button>
+              </div>
+            </div>
+            <div class="card settings-card">
+              <h2>Your posts</h2>
+              <p class="muted">
+                Move every post to the trash. You can restore them from your
+                profile.
+              </p>
+              <button
+                type="button"
+                class="secondary-btn danger-outline"
+                data-action="delete-all-posts"
+              >
+                Delete all posts
+              </button>
+            </div>
+          </div>
+        </section>
       </main>
       <nav class="mobile-nav">
-        <button class="active" data-page="home"><span>⌂</span>Home</button
-        ><button data-page="explore"><span>⌕</span>Explore</button
-        ><button data-page="notifications"><span>♧</span>Alerts</button
-        ><button data-page="profile"><span>◎</span>Profile</button>
+        <button type="button" data-page="home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 11.5 12 4l9 7.5" />
+            <path d="M5 10v10h5v-6h4v6h5V10" /></svg
+          >Home</button
+        ><button type="button" data-page="explore">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" /></svg
+          >Explore</button
+        ><button type="button" data-page="notifications">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8" />
+            <path d="M10 21h4" /></svg
+          >Alerts<i class="nav-badge hidden">0</i></button
+        ><button type="button" data-page="profile">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c1-5 4-7 8-7s7 2 8 7" /></svg
+          >Profile</button
+        ><button type="button" data-page="settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" /></svg
+          >Settings
+        </button>
       </nav>
     </div>
 
@@ -378,66 +603,6 @@
         </form>
       </div>
     </div>
-    <div id="profileModal" class="modal hidden">
-      <div class="modal-backdrop" data-close="profileModal"></div>
-      <div class="modal-card">
-        <div class="modal-head">
-          <h2>Edit your profile</h2>
-          <button class="close-btn" data-close="profileModal">×</button>
-        </div>
-        <form id="editProfileForm">
-          <label>Full name<input name="name" required maxlength="120" /></label
-          ><label
-            >Username<input
-              name="username"
-              required
-              minlength="3"
-              maxlength="30" /></label
-          ><label
-            >Bio<textarea name="bio" maxlength="160" rows="3"></textarea></label
-          ><button class="primary-btn wide" type="submit">Save changes</button>
-
-          <div class="profile-photo-control">
-            <label for="profilePhotoInput">Profile picture</label>
-            <input
-              id="profilePhotoInput"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-            />
-            <small>JPG, PNG or WebP. Maximum 5 MB.</small>
-            <button class="secondary-btn" type="button" id="uploadProfilePhoto">
-              Upload photo
-            </button>
-          </div>
-        </form>
-        <hr class="modal-divider" />
-        <form id="changePasswordForm" class="auth-form">
-          <h3 class="modal-subheading">Change password</h3>
-          <label
-            >Current password<input
-              name="oldPassword"
-              type="password"
-              autocomplete="current-password"
-              required
-              minlength="8"
-              placeholder="Current password"
-          /></label>
-          <label
-            >New password<input
-              name="newPassword"
-              type="password"
-              autocomplete="new-password"
-              required
-              minlength="8"
-              placeholder="At least 8 characters"
-          /></label>
-          <button class="secondary-btn wide" type="submit">
-            Update password
-          </button>
-        </form>
-      </div>
-    </div>
-
     <div id="editPostModal" class="modal hidden">
       <div class="modal-backdrop" data-close="editPostModal"></div>
       <div class="modal-card">
@@ -454,7 +619,6 @@
             maxlength="2000"
             placeholder="Update your thought..."
             rows="5"
-            required
           ></textarea>
           <div class="modal-foot">
             <span id="editCharCount">0 / 2000</span>
@@ -469,22 +633,61 @@
       <div class="modal-backdrop" data-close="commentsModal"></div>
       <div class="modal-card comments-card">
         <div class="modal-head">
-          <div>
-            <span class="eyebrow">THE CONVERSATION</span>
-            <h2>Comments</h2>
-          </div>
-          <button class="close-btn" data-close="commentsModal">×</button>
+          <h2>Conversation</h2>
+          <button
+            type="button"
+            class="close-btn"
+            data-close="commentsModal"
+            aria-label="Close"
+          >
+            ×
+          </button>
         </div>
+        <div id="commentPostBox"></div>
         <div id="commentsList" class="comments-list"></div>
         <form id="commentForm" class="comment-form">
           <input
             name="text"
             placeholder="Add something thoughtful..."
+            aria-label="Comment"
             required
             maxlength="1000"
-          /><button class="primary-btn" type="submit">Send</button>
+          />
+          <button class="primary-btn" type="submit">Send</button>
         </form>
       </div>
+    </div>
+    <div id="peopleModal" class="modal hidden">
+      <div class="modal-backdrop" data-close="peopleModal"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="peopleTitle">People</h2>
+          <button
+            type="button"
+            class="close-btn"
+            data-close="peopleModal"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <div id="peopleList" class="people-list"></div>
+        <button
+          type="button"
+          id="morePeople"
+          class="load-more hidden"
+          data-action="more-people"
+        >
+          Load more
+        </button>
+      </div>
+    </div>
+    <div id="splash" class="splash">
+      <img src="images/logo-icon.png" alt="" width="64" height="64" />
+      <p id="splashText">Loading Orbit...</p>
+      <button type="button" class="primary-btn hidden" id="splashRetry">
+        Try again
+      </button>
     </div>
     <script src="js/api.js"></script>
     <script src="js/app.js"></script>
