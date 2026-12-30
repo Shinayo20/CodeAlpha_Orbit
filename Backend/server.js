@@ -11,7 +11,7 @@ let isShuttingDown = false;
 
 const start = async () => {
   await dbConnect();
-  server = app.listen(config.port, (err) => {
+  server = app.listen(config.port, "0.0.0.0", (err) => {
     if (err) throw err;
     logger.info(`Port running on ${config.port} ${config.nodeEnv}`);
   });
